@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
+import { RickAndMortyService } from './rickandmorty.service';
 
 @Module({
-  imports: [],
-  exports: [],
-  controllers: [],
+  providers: [RickAndMortyService],
+  exports: [RickAndMortyService],
 })
 export class RickAndMortyModule {}

@@ -1,3 +1,4 @@
 export const ENV = {
   CATS_API_URL: 'CATS_API_URL',
+  RICK_N_MORTY_API_URL: 'RICK_N_MORTY_API_URL',
 };

@@ -3,9 +3,12 @@ import {
   HttpProvider,
   HttpProviderToken,
 } from 'src/domain/contracts/providers/http.contract';
-import { ICat } from './dtos/cat.dto';
+import { CatDTO } from './dtos/cat.dto';
 import { ConfigService } from '@nestjs/config';
 import { ENV } from 'src/constants/env';
+import { firstValueFrom } from 'rxjs';
+import { zodValidation } from 'src/utils/zodValidation';
+import { ICat } from 'src/domain/entities/cat.entity';
 
 export class CatsService {
   private readonly CATS_API_URL: string;
@@ -19,15 +22,20 @@ export class CatsService {
     this.CATS_API_URL = this.configService.getOrThrow<string>(ENV.CATS_API_URL);
   }
 
-  async getRandom(): Promise<ICat[]> {
-    const cats = await this.httpProvider.get<ICat[]>(
-      `${this.CATS_API_URL}?limit=1`,
-    );
+  async getRandom(): Promise<ICat> {
+    const result = this.httpProvider
+      .get(`${this.CATS_API_URL}?limit=1`)
+      .pipe(zodValidation(CatDTO.array()));
 
-    if (Array.isArray(cats) && !cats.length) {
-      throw new NotFoundException('Cats not found');
+    const [cat] = await firstValueFrom(result);
+
+    if (!cat) {
+      throw new NotFoundException('Cat not found');
     }
 
-    return cats;
+    return {
+      id: cat.id,
+      image: cat.url,
+    };
   }
 }

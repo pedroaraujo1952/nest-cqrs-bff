@@ -1,24 +1,24 @@
-export interface ICat {
-  id: string;
-  url: string;
-  width: number;
-  height: number;
-  breeds?: IBreed[];
-}
+import { z } from 'zod';
 
-interface IBreedWeight {
-  imperial: string;
-  metric: string;
-}
+export const CatBreedDTO = z.object({
+  id: z.string(),
+  weight: z.object({ imperial: z.string(), metric: z.string() }),
+  name: z.string(),
+  temperament: z.string(),
+  origin: z.string(),
+  country_codes: z.string(),
+  country_code: z.string(),
+  life_span: z.string(),
+  wikipedia_url: z.string(),
+});
 
-export interface IBreed {
-  weight: IBreedWeight;
-  id: string;
-  name: string;
-  temperament: string;
-  origin: string;
-  country_codes: string;
-  country_code: string;
-  life_span: string;
-  wikipedia_url: string;
-}
+export const CatDTO = z.object({
+  id: z.string(),
+  url: z.string().url(),
+  width: z.number(),
+  height: z.number(),
+  breeds: z.array(CatBreedDTO).optional(),
+});
+
+export type CatDTO = z.infer<typeof CatDTO>;
+export type CatBreedDTO = z.infer<typeof CatBreedDTO>;

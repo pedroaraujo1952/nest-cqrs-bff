@@ -12,5 +12,6 @@ import { HttpModule as NestHttpModule } from '@nestjs/axios';
       useClass: AxiosProvider,
     },
   ],
+  exports: [HttpProviderToken],
 })
 export class HttpModule {}

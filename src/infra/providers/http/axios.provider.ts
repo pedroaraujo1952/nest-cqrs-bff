@@ -2,12 +2,15 @@ import { HttpService } from '@nestjs/axios';
 import { catchError, firstValueFrom } from 'rxjs';
 import { HttpProvider } from 'src/domain/contracts/providers/http.contract';
 import { AxiosError } from 'axios';
-import { Logger } from '@nestjs/common';
+import { Inject, Logger } from '@nestjs/common';
 
 export class AxiosProvider implements HttpProvider {
   private readonly logger = new Logger(AxiosProvider.name);
 
-  constructor(private readonly httpService: HttpService) {}
+  constructor(
+    @Inject(HttpService)
+    private readonly httpService: HttpService,
+  ) {}
 
   async get<T>(url: string, headers?: Record<string, string>): Promise<T> {
     const { data } = await firstValueFrom(

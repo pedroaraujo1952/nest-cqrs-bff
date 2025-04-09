@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
+import { CatsModule } from '../cats/cats.module';
+import { PairsControllerV1 } from './v1/pairs.controller';
 
 @Module({
-  imports: [],
+  imports: [CatsModule],
   exports: [],
-  controllers: [],
+  controllers: [PairsControllerV1],
 })
-export class PaisModule {}
+export class PairsModule {}

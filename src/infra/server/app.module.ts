@@ -1,9 +1,15 @@
 import { Module } from '@nestjs/common';
-import { CatsModule } from '../../modules/cats/cats.module';
-import { RickAndMortyModule } from '../../modules/rickandmorty/rickandmorty.module';
 import { HttpModule } from '../providers/http/http.module';
+import { PairsModule } from 'src/modules/pairs/pairs.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [HttpModule, CatsModule, RickAndMortyModule],
+  imports: [
+    // Global Modules
+    HttpModule,
+    ConfigModule.forRoot({ isGlobal: true }),
+
+    PairsModule,
+  ],
 })
 export class AppModule {}

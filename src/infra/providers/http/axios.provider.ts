@@ -1,8 +1,9 @@
 import { HttpService } from '@nestjs/axios';
 import { catchError, Observable, map } from 'rxjs';
-import { HttpProvider } from 'src/domain/contracts/providers/http.contract';
 import { AxiosError, AxiosResponse } from 'axios';
 import { Inject, Logger } from '@nestjs/common';
+import { HttpProvider } from '../../../business/contracts/providers/http.contract';
+import { NetworkError } from 'src/business/errors/network.error';
 
 export class AxiosProvider implements HttpProvider {
   private readonly logger = new Logger(AxiosProvider.name);
@@ -20,9 +21,11 @@ export class AxiosProvider implements HttpProvider {
   }
 
   private handleError = (error: AxiosError) => {
-    this.logger.error(error);
+    if (error instanceof AxiosError) {
+      const { url } = error.config!;
+      throw new NetworkError(url);
+    }
 
-    // TODO: Handle HTTP Request errors
-    throw new Error('aa');
+    throw new NetworkError();
   };
 }

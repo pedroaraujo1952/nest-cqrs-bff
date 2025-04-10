@@ -4,7 +4,7 @@ import { ENV } from 'src/constants/env';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/domain/contracts/providers/http.contract';
+} from 'src/business/contracts/providers/http.contract';
 import { CharacterDTO, CharacterPaginationDTO } from '../dtos/character.dto';
 import { firstValueFrom } from 'rxjs';
 import { zodValidation } from 'src/utils/zodValidation';
@@ -12,7 +12,7 @@ import { ICharacter } from 'src/domain/entities/character.entity';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/domain/contracts/providers/key-value-storage.contract';
+} from 'src/business/contracts/providers/key-value-storage.contract';
 
 export class RickAndMortyService {
   private readonly RICK_N_MORTY_API_URL: string;

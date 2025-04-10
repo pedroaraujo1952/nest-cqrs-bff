@@ -1,8 +1,8 @@
 import { Cache, CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Inject } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { KeyValueStorageProvider } from '../../../business/contracts/providers/key-value-storage.contract';
 import { ENV } from 'src/constants/env';
-import { KeyValueStorageProvider } from 'src/domain/contracts/providers/key-value-storage.contract';
 
 export class RedisProvider implements KeyValueStorageProvider {
   private readonly DEFAULT_TTL = 60000;

@@ -2,7 +2,7 @@ import { Inject, NotFoundException } from '@nestjs/common';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/domain/contracts/providers/http.contract';
+} from 'src/business/contracts/providers/http.contract';
 import { CatBreedDTO, CatDTO } from '../dtos/cat.dto';
 import { ConfigService } from '@nestjs/config';
 import { ENV } from 'src/constants/env';
@@ -12,7 +12,7 @@ import { ICat } from 'src/domain/entities/cat.entity';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/domain/contracts/providers/key-value-storage.contract';
+} from 'src/business/contracts/providers/key-value-storage.contract';
 
 export class CatsService {
   private readonly CATS_API_TOKEN: string;

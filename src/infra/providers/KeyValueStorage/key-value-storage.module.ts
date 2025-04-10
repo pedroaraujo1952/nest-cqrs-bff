@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { RedisProvider } from './redis.provider';
-import { KeyValueStorageProviderToken } from 'src/domain/contracts/providers/key-value-storage.contract';
 import { CacheModule } from '@nestjs/cache-manager';
 import redisConfig from 'src/infra/config/redis.config';
+import { KeyValueStorageProviderToken } from '../../../business/contracts/providers/key-value-storage.contract';
 
 @Module({
   imports: [

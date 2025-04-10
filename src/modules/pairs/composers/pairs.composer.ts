@@ -1,8 +1,8 @@
 import { Inject } from '@nestjs/common';
 import { ICat } from 'src/domain/entities/cat.entity';
 import { ICharacter } from 'src/domain/entities/character.entity';
-import { CatsService } from 'src/modules/cats/cats.service';
-import { RickAndMortyService } from 'src/modules/rickandmorty/rickandmorty.service';
+import { CatsService } from 'src/modules/cats/services/cats.service';
+import { RickAndMortyService } from 'src/modules/rickandmorty/services/rickandmorty.service';
 
 export interface IPair {
   character: ICharacter;

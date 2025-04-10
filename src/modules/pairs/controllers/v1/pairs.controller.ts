@@ -1,5 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { PairsComposer } from './pairs.composer';
+import { PairsComposer } from '../../composers/pairs.composer';
 
 @Controller({ version: '1', path: '/pairs' })
 export class PairsControllerV1 {

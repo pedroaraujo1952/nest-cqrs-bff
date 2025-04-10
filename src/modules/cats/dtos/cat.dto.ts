@@ -9,7 +9,7 @@ export const CatBreedDTO = z.object({
   country_codes: z.string(),
   country_code: z.string(),
   life_span: z.string(),
-  wikipedia_url: z.string(),
+  wikipedia_url: z.string().optional(),
 });
 
 export const CatDTO = z.object({

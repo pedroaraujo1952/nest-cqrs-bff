@@ -5,7 +5,7 @@ import {
   HttpProvider,
   HttpProviderToken,
 } from 'src/domain/contracts/providers/http.contract';
-import { CharacterPaginationDTO } from './dtos/character.dto';
+import { CharacterPaginationDTO } from '../dtos/character.dto';
 import { firstValueFrom } from 'rxjs';
 import { zodValidation } from 'src/utils/zodValidation';
 import { ICharacter } from 'src/domain/entities/character.entity';

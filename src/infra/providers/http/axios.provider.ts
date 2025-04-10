@@ -22,6 +22,7 @@ export class AxiosProvider implements HttpProvider {
   private handleError = (error: AxiosError) => {
     this.logger.error(error);
 
+    // TODO: Handle HTTP Request errors
     throw new Error('aa');
   };
 }

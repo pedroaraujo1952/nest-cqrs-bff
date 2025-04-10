@@ -7,7 +7,7 @@ import { ConfigModule } from '@nestjs/config';
   imports: [
     // Global Modules
     HttpModule,
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({ expandVariables: true, isGlobal: true }),
 
     PairsModule,
   ],

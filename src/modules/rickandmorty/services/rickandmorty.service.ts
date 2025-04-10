@@ -5,10 +5,14 @@ import {
   HttpProvider,
   HttpProviderToken,
 } from 'src/domain/contracts/providers/http.contract';
-import { CharacterPaginationDTO } from '../dtos/character.dto';
+import { CharacterDTO, CharacterPaginationDTO } from '../dtos/character.dto';
 import { firstValueFrom } from 'rxjs';
 import { zodValidation } from 'src/utils/zodValidation';
 import { ICharacter } from 'src/domain/entities/character.entity';
+import {
+  KeyValueStorageProvider,
+  KeyValueStorageProviderToken,
+} from 'src/domain/contracts/providers/key-value-storage.contract';
 
 export class RickAndMortyService {
   private readonly RICK_N_MORTY_API_URL: string;
@@ -18,6 +22,9 @@ export class RickAndMortyService {
 
     @Inject(HttpProviderToken)
     private readonly httpProvider: HttpProvider,
+
+    @Inject(KeyValueStorageProviderToken)
+    private readonly cacheProvider: KeyValueStorageProvider,
   ) {
     this.RICK_N_MORTY_API_URL = this.configService.getOrThrow<string>(
       ENV.RICK_N_MORTY_API_URL,
@@ -25,19 +32,36 @@ export class RickAndMortyService {
   }
 
   async getRandom(): Promise<ICharacter> {
+    const url = `${this.RICK_N_MORTY_API_URL}?page=1`;
+    // Ping cache for cached data
+    const cacheResult =
+      await this.cacheProvider.get<CharacterPaginationDTO>(url);
+
+    if (cacheResult) {
+      const { results } = CharacterPaginationDTO.parse(cacheResult);
+
+      const randomCharacter = this.selectRandomChar(results);
+
+      // * Um ponto de melhoria seria transformar atraves de uma classe de parsing
+      return {
+        name: randomCharacter.name,
+        image: randomCharacter.image,
+        species: randomCharacter.species,
+      };
+    }
+
     const response = this.httpProvider
-      .get(`${this.RICK_N_MORTY_API_URL}?page=1`)
+      .get(url)
       .pipe(zodValidation(CharacterPaginationDTO));
 
     const data = await firstValueFrom(response);
 
-    const MAX_CHARAC_PER_PAGE = data.results.length;
-    const randomCharacterIndex = Math.floor(
-      Math.random() * MAX_CHARAC_PER_PAGE,
-    );
+    // Cache results
+    await this.cacheProvider.set(url, data);
 
-    const randomCharacter = data.results[randomCharacterIndex];
+    const randomCharacter = this.selectRandomChar(data.results);
 
+    // * Um ponto de melhoria seria transformar atraves de uma classe de parsing
     return {
       name: randomCharacter.name,
       image: randomCharacter.image,
@@ -59,5 +83,14 @@ export class RickAndMortyService {
       image: character.image,
       species: character.species,
     };
+  }
+
+  private selectRandomChar(characters: CharacterDTO[]): CharacterDTO {
+    const MAX_CHARAC_PER_PAGE = characters.length;
+    const randomCharacterIndex = Math.floor(
+      Math.random() * MAX_CHARAC_PER_PAGE,
+    );
+
+    return characters[randomCharacterIndex];
   }
 }

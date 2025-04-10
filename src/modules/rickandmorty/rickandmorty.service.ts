@@ -44,4 +44,20 @@ export class RickAndMortyService {
       species: randomCharacter.species,
     };
   }
+
+  async searchByCharacter(characterName: string): Promise<ICharacter> {
+    const response = this.httpProvider
+      .get(`${this.RICK_N_MORTY_API_URL}?page=1&name=${characterName}`)
+      .pipe(zodValidation(CharacterPaginationDTO));
+
+    const data = await firstValueFrom(response);
+
+    const [character] = data.results;
+
+    return {
+      name: character.name,
+      image: character.image,
+      species: character.species,
+    };
+  }
 }

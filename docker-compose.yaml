@@ -9,6 +9,26 @@ services:
       - REDIS_ARGS=--requirepass ${REDIS_PASSWORD}
     volumes:
       - redis-stack:/data
+  server:
+    container_name: mottu-bff
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    depends_on:
+      - redis
+    environment:
+      PORT: ${PORT}
+      CATS_API_URL: ${CATS_API_URL}
+      CATS_API_TOKEN: ${CATS_API_TOKEN}
+      RICK_N_MORTY_API_URL: ${RICK_N_MORTY_API_URL}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_USER: ${REDIS_USER}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_URL: ${REDIS_URL}
+      REDIS_TTL: ${REDIS_TTL}
 
 volumes:
   redis-stack:

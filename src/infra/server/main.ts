@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -10,8 +11,16 @@ async function bootstrap() {
     type: VersioningType.URI,
   });
 
-  const config = app.get(ConfigService)
+  const swagger = new DocumentBuilder()
+    .setTitle('@mottu/bff')
+    .setVersion('1.0')
+    .build();
 
-  await app.listen(config.get("PORT") ?? 3000);
+  const documentFactory = () => SwaggerModule.createDocument(app, swagger);
+  SwaggerModule.setup('api', app, documentFactory);
+
+  const config = app.get(ConfigService);
+
+  await app.listen(config.get('PORT') ?? 3000);
 }
 bootstrap();

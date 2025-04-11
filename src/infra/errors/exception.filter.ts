@@ -27,6 +27,7 @@ export class ExceptionsFilter implements ExceptionFilter {
 
   catch(exception: BaseError, host: ArgumentsHost): void {
     const logger = new Logger(exception.code || ExceptionsFilter.name);
+    console.log(exception);
     logger.error(exception);
 
     const { httpAdapter } = this.httpAdapterHost;
@@ -54,6 +55,8 @@ export class ExceptionsFilter implements ExceptionFilter {
             throw new InternalServerErrorException();
         }
       }
+
+      throw exception as Error;
     } catch (error) {
       if (!(error instanceof HttpException)) {
         throw new InternalServerErrorException();

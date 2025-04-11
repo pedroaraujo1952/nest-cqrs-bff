@@ -1,9 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
-import { CatsService } from '../../services/cats.service';
+import { QueryBus } from '@nestjs/cqrs';
+import { ListCatBreedsQuery } from 'src/business/queries/handlers/list-cat-breeds.handler';
 
 @Controller({ version: '1', path: '/breeds' })
 export class BreedController {
-  constructor(private readonly catsService: CatsService) {}
+  constructor(private readonly queryBus: QueryBus) {}
 
   /**
    * Em aplicacoes maiores com logicas especificas para gato, raca e etc,
@@ -11,7 +12,7 @@ export class BreedController {
    */
   @Get('/')
   async listBreeds() {
-    const breeds = await this.catsService.listBreeds(); //search breads
+    const breeds = await this.queryBus.execute(new ListCatBreedsQuery());
 
     return breeds;
   }

@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:3000
+@characterName = Morty
+@catBreed = beng
+
+###
+// PAIR
+GET {{baseUrl}}/v1/pairs HTTP/1.1
+
+
+###
+// PAIR SEARCH
+GET {{baseUrl}}/v1/pairs/search?characterName={{characterName}}&catBreed={{catBreed}} HTTP/1.1
+
+
+###
+// BREEDS
+GET {{baseUrl}}/v1/breeds HTTP/1.1
+

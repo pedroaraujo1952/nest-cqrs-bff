@@ -1,3 +1,5 @@
 onlyBuiltDependencies:
   - '@nestjs/core'
+  - '@suites/di.nestjs'
+  - '@suites/doubles.jest'
   - '@swc/core'

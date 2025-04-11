@@ -2,17 +2,17 @@ import { Inject, NotFoundException } from '@nestjs/common';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../business/contracts/providers/http.contract';
 import { CatBreedDTO, CatDTO } from '../dtos/cat.dto';
 import { ConfigService } from '@nestjs/config';
-import { ENV } from 'src/constants/env';
+import { ENV } from '../../../constants/env';
 import { firstValueFrom } from 'rxjs';
-import { zodValidation } from 'src/utils/zodValidation';
-import { ICat } from 'src/domain/entities/cat.entity';
+import { zodValidation } from '../../../utils/zodValidation';
+import { ICat } from '../../../domain/entities/cat.entity';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/business/contracts/providers/key-value-storage.contract';
+} from '../../../business/contracts/providers/key-value-storage.contract';
 
 export class CatsService {
   private readonly CATS_API_TOKEN: string;

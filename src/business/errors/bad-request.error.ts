@@ -1,4 +1,4 @@
-import { ErrorCode } from 'src/domain/enums/error-codes.enum';
+import { ErrorCode } from '../../domain/enums/error-codes.enum';
 
 export class BadRequestError extends Error {
   public code: ErrorCode.BAD_REQUEST;

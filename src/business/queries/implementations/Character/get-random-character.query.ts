@@ -1,6 +1,6 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ICharacter } from 'src/domain/entities/character.entity';
-import { GetRandomCharacterQuery } from '../handlers/get-random-character.handler';
+import { GetRandomCharacterQuery } from '../../handlers/Character/get-random-character.handler';
 import { ConfigService } from '@nestjs/config';
 import {
   HttpProvider,

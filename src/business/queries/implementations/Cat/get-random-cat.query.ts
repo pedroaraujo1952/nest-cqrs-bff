@@ -4,26 +4,20 @@ import {
   QueryHandlerNotFoundException,
 } from '@nestjs/cqrs';
 import { ICat } from 'src/domain/entities/cat.entity';
-import { SearchCatByBreedQuery } from '../handlers/search-cat-by-breed.handler';
-import { ConfigService } from '@nestjs/config';
+import { GetRandomCatQuery } from '../../handlers/Cat/get-random-cat.handler';
 import {
   HttpProvider,
   HttpProviderToken,
 } from 'src/business/contracts/providers/http.contract';
-import {
-  KeyValueStorageProvider,
-  KeyValueStorageProviderToken,
-} from 'src/business/contracts/providers/key-value-storage.contract';
 import { Inject } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { ENV } from 'src/constants/env';
-import { CatDTO } from 'src/modules/cats/dtos/cat.dto';
 import { zodValidation } from 'src/utils/zodValidation';
+import { CatDTO } from 'src/modules/cats/dtos/cat.dto';
 import { firstValueFrom } from 'rxjs';
 
-@QueryHandler(SearchCatByBreedQuery)
-export class SearchCatByBreedHandler
-  implements IQueryHandler<SearchCatByBreedQuery>
-{
+@QueryHandler(GetRandomCatQuery)
+export class GetRandomCatHandler implements IQueryHandler<GetRandomCatQuery> {
   private readonly CATS_API_TOKEN: string;
 
   private readonly CATS_ENDPOINT: string;
@@ -33,9 +27,6 @@ export class SearchCatByBreedHandler
 
     @Inject(HttpProviderToken)
     private readonly httpProvider: HttpProvider,
-
-    @Inject(KeyValueStorageProviderToken)
-    private readonly cacheProvider: KeyValueStorageProvider,
   ) {
     this.CATS_API_TOKEN = this.configService.getOrThrow<string>(
       ENV.CATS_API_TOKEN,
@@ -45,38 +36,19 @@ export class SearchCatByBreedHandler
     this.CATS_ENDPOINT = `${this.configService.getOrThrow<string>(ENV.CATS_API_URL)}/images/search`;
   }
 
-  async execute({ breed }: SearchCatByBreedQuery): Promise<ICat> {
-    const url = `${this.CATS_ENDPOINT}?breed_ids=${breed}&limit=1`;
-
-    // Ping cache for cached data
-    const cacheResult = await this.cacheProvider.get<CatDTO>(url);
-
-    if (cacheResult) {
-      const cat = CatDTO.parse(cacheResult);
-
-      // * Um ponto de melhoria seria transformar atraves de uma classe de parsing
-      return {
-        id: cat.id,
-        image: cat.url,
-      };
-    }
-
+  async execute(): Promise<ICat> {
     const result = this.httpProvider
-      .get(url, {
+      .get(`${this.CATS_ENDPOINT}?limit=1`, {
         'x-api-key': this.CATS_API_TOKEN,
       })
       .pipe(zodValidation(CatDTO.array()));
 
     const [cat] = await firstValueFrom(result);
 
-    // Cache results
-    await this.cacheProvider.set<CatDTO>(url, cat);
-
     if (!cat) {
       throw new QueryHandlerNotFoundException('Cat not found');
     }
 
-    // * Um ponto de melhoria seria transformar atraves de uma classe de parsing
     return {
       id: cat.id,
       image: cat.url,

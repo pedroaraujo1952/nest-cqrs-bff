@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
-import { ListCatBreedsQuery } from 'src/business/queries/handlers/list-cat-breeds.handler';
+import { ListCatBreedsQuery } from 'src/business/queries/handlers/Cat/list-cat-breeds.handler';
 
 @Controller({ version: '1', path: '/breeds' })
 export class BreedController {

@@ -1,5 +1,5 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { ListCatsQuery } from '../../handlers/Cat/list-cats.handler';
+import { ListCatsQuery } from '../handlers/list-cats.handler';
 import { ICat } from 'src/domain/entities/cat.entity';
 import {
   HttpProvider,

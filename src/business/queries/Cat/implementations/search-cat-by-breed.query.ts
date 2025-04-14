@@ -4,7 +4,7 @@ import {
   QueryHandlerNotFoundException,
 } from '@nestjs/cqrs';
 import { ICat } from 'src/domain/entities/cat.entity';
-import { SearchCatByBreedQuery } from '../../handlers/Cat/search-cat-by-breed.handler';
+import { SearchCatByBreedQuery } from '../handlers/search-cat-by-breed.handler';
 import { ConfigService } from '@nestjs/config';
 import {
   HttpProvider,

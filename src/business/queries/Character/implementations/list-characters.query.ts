@@ -1,5 +1,5 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { ListCharactersQuery } from '../../handlers/Character/list-characters.handler';
+import { ListCharactersQuery } from '../handler/list-characters.handler';
 import { ICharacter } from 'src/domain/entities/character.entity';
 import {
   HttpProvider,

@@ -1,6 +1,6 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ICat } from 'src/domain/entities/cat.entity';
-import { ListCatBreedsQuery } from '../../handlers/Cat/list-cat-breeds.handler';
+import { ListCatBreedsQuery } from '../handlers/list-cat-breeds.handler';
 import { Inject } from '@nestjs/common';
 import {
   KeyValueStorageProvider,

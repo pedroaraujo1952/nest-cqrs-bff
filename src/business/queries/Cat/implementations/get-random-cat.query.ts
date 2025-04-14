@@ -4,7 +4,6 @@ import {
   QueryHandlerNotFoundException,
 } from '@nestjs/cqrs';
 import { ICat } from 'src/domain/entities/cat.entity';
-import { GetRandomCatQuery } from '../../handlers/Cat/get-random-cat.handler';
 import {
   HttpProvider,
   HttpProviderToken,
@@ -15,6 +14,7 @@ import { ENV } from 'src/constants/env';
 import { zodValidation } from 'src/utils/zodValidation';
 import { CatDTO } from 'src/modules/cats/dtos/cat.dto';
 import { firstValueFrom } from 'rxjs';
+import { GetRandomCatQuery } from '../handlers/get-random-cat.handler';
 
 @QueryHandler(GetRandomCatQuery)
 export class GetRandomCatHandler implements IQueryHandler<GetRandomCatQuery> {

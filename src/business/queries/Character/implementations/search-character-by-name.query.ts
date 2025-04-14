@@ -1,6 +1,6 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ICharacter } from 'src/domain/entities/character.entity';
-import { SearchCharacterByNameQuery } from '../../handlers/Character/search-character-by-name.handler';
+import { SearchCharacterByNameQuery } from '../handler/search-character-by-name.handler';
 import { ENV } from 'src/constants/env';
 import {
   KeyValueStorageProvider,

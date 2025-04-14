@@ -1,10 +1,10 @@
 import { IQueryHandler, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { GetSinglePairQuery } from '../handlers/get-single-pair.handler';
 import { IPairDTO } from 'src/business/dtos/pair.dto';
-import { GetRandomCatQuery } from '../../handlers/Cat/get-random-cat.handler';
-import { SearchCatByBreedQuery } from '../../handlers/Cat/search-cat-by-breed.handler';
 import { SearchCharacterByNameQuery } from '../../Character/handler/search-character-by-name.handler';
 import { GetRandomCharacterQuery } from '../../Character/handler/get-random-character.handler';
+import { SearchCatByBreedQuery } from '../../Cat/handlers/search-cat-by-breed.handler';
+import { GetRandomCatQuery } from '../../Cat/handlers/get-random-cat.handler';
 
 @QueryHandler(GetSinglePairQuery)
 export class GetSinglePairHandler implements IQueryHandler<GetSinglePairQuery> {

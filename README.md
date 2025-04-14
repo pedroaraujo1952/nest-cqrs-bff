@@ -23,7 +23,7 @@ docker-compose up --build
 
 > _Acabou tempo_ 🥲
 
-- Adicionar paginação para a listagem /v1/pairs ❌
+- Adicionar paginação para a listagem /v1/pairs ✅
 
 - Criar: POST /v1/pairs/favorite ❌
 

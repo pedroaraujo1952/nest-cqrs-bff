@@ -1,19 +1,19 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { ICat } from 'src/domain/entities/cat.entity';
+import { ICat } from '../../../../domain/entities/cat.entity';
 import { ListCatBreedsQuery } from '../handlers/list-cat-breeds.handler';
 import { Inject } from '@nestjs/common';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/business/contracts/providers/key-value-storage.contract';
+} from '../../../../business/contracts/providers/key-value-storage.contract';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../../business/contracts/providers/http.contract';
 import { ConfigService } from '@nestjs/config';
-import { ENV } from 'src/constants/env';
-import { CatBreedDTO } from 'src/modules/cats/dtos/cat.dto';
-import { zodValidation } from 'src/utils/zodValidation';
+import { ENV } from '../../../../constants/env';
+import { CatBreedDTO } from '../../../../modules/cats/dtos/cat.dto';
+import { zodValidation } from '../../../../utils/zodValidation';
 import { firstValueFrom } from 'rxjs';
 
 @QueryHandler(ListCatBreedsQuery)

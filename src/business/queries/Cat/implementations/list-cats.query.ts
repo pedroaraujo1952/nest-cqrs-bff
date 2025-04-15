@@ -1,14 +1,14 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ListCatsQuery } from '../handlers/list-cats.handler';
-import { ICat } from 'src/domain/entities/cat.entity';
+import { ICat } from '../../../../domain/entities/cat.entity';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../../business/contracts/providers/http.contract';
 import { ConfigService } from '@nestjs/config';
-import { ENV } from 'src/constants/env';
-import { zodValidation } from 'src/utils/zodValidation';
-import { CatDTO } from 'src/modules/cats/dtos/cat.dto';
+import { ENV } from '../../../../constants/env';
+import { zodValidation } from '../../../../utils/zodValidation';
+import { CatDTO } from '../../../../modules/cats/dtos/cat.dto';
 import { firstValueFrom } from 'rxjs';
 import { Inject } from '@nestjs/common';
 

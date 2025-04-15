@@ -5,10 +5,6 @@ import {
   HttpProvider,
   HttpProviderToken,
 } from '../../../../business/contracts/providers/http.contract';
-import {
-  KeyValueStorageProvider,
-  KeyValueStorageProviderToken,
-} from '../../../../business/contracts/providers/key-value-storage.contract';
 import { CharacterDTO } from '../../../../modules/rickandmorty/dtos/character.dto';
 import { faker } from '@faker-js/faker';
 import { Observable } from 'rxjs';
@@ -16,7 +12,6 @@ import { Observable } from 'rxjs';
 describe('GetRandomCharacterHandler', () => {
   let query: GetRandomCharacterHandler;
   let httpProvider: Mocked<HttpProvider>;
-  let cacheProvider: Mocked<KeyValueStorageProvider>;
 
   const characterFixtures: CharacterDTO = {
     id: faker.number.int(),
@@ -46,12 +41,9 @@ describe('GetRandomCharacterHandler', () => {
 
     query = unit;
     httpProvider = unitRef.get<HttpProvider>(HttpProviderToken);
-    cacheProvider = unitRef.get<KeyValueStorageProvider>(
-      KeyValueStorageProviderToken,
-    );
   });
 
-  it('It should be able to get a random character without cache', async () => {
+  it('It should be able to get a random character', async () => {
     const mockObservable = new Observable((subscriber) => {
       subscriber.next({
         results: [characterFixtures],
@@ -65,33 +57,10 @@ describe('GetRandomCharacterHandler', () => {
     });
 
     mockObservable.pipe = jest.fn().mockReturnValueOnce(mockObservable);
-    httpProvider.get.mockReturnValueOnce(mockObservable);
-
-    cacheProvider.get.mockResolvedValueOnce(undefined);
-    cacheProvider.set.mockImplementationOnce(() => Promise.resolve());
+    httpProvider.get.mockReturnValueOnce(Promise.resolve(mockObservable));
 
     const character = await query.execute();
 
     expect(character).toBeDefined();
-    expect(cacheProvider.get).not.toHaveReturnedWith({});
-    expect(cacheProvider.set).toHaveBeenCalled();
-  });
-
-  it('It should be able to get a random character with cache', async () => {
-    cacheProvider.get.mockResolvedValueOnce({
-      results: [characterFixtures],
-      info: {
-        count: 1,
-        pages: 1,
-        next: faker.internet.url(),
-        prev: null,
-      },
-    });
-
-    const character = await query.execute();
-
-    expect(character).toBeDefined();
-    expect(cacheProvider.get).toHaveReturned();
-    expect(cacheProvider.set).toHaveBeenCalled();
   });
 });

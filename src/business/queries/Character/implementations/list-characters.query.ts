@@ -44,9 +44,9 @@ export class ListCharactersHandler
     for (let i = startPage; i <= endPage; i++) {
       const url = `${this.RICK_N_MORTY_API_URL}?page=${i}`;
 
-      const data = this.httpProvider
-        .get(url)
-        .pipe(zodValidation(CharacterPaginationDTO));
+      const data = (await this.httpProvider.get(url)).pipe(
+        zodValidation(CharacterPaginationDTO),
+      );
 
       const { results } = await firstValueFrom(data);
 

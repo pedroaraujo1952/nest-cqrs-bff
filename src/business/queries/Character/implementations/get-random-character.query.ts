@@ -6,10 +6,6 @@ import {
   HttpProvider,
   HttpProviderToken,
 } from '../../../../business/contracts/providers/http.contract';
-import {
-  KeyValueStorageProvider,
-  KeyValueStorageProviderToken,
-} from '../../../../business/contracts/providers/key-value-storage.contract';
 import { ENV } from '../../../../constants/env';
 import { Inject } from '@nestjs/common';
 import {
@@ -30,9 +26,6 @@ export class GetRandomCharacterHandler
 
     @Inject(HttpProviderToken)
     private readonly httpProvider: HttpProvider,
-
-    @Inject(KeyValueStorageProviderToken)
-    private readonly cacheProvider: KeyValueStorageProvider,
   ) {
     this.RICK_N_MORTY_API_URL = this.configService.getOrThrow<string>(
       ENV.RICK_N_MORTY_API_URL,
@@ -41,31 +34,12 @@ export class GetRandomCharacterHandler
 
   async execute(): Promise<ICharacter> {
     const url = `${this.RICK_N_MORTY_API_URL}?page=1`;
-    // Ping cache for cached data
-    const cacheResult =
-      await this.cacheProvider.get<CharacterPaginationDTO>(url);
 
-    if (cacheResult) {
-      const { results } = CharacterPaginationDTO.parse(cacheResult);
-
-      const randomCharacter = this.selectRandomChar(results);
-
-      // * Um ponto de melhoria seria transformar atraves de uma classe de parsing
-      return {
-        name: randomCharacter.name,
-        image: randomCharacter.image,
-        species: randomCharacter.species,
-      };
-    }
-
-    const response = this.httpProvider
-      .get(url)
-      .pipe(zodValidation(CharacterPaginationDTO));
+    const response = (await this.httpProvider.get(url)).pipe(
+      zodValidation(CharacterPaginationDTO),
+    );
 
     const data = await firstValueFrom(response);
-
-    // Cache results
-    await this.cacheProvider.set(url, data);
 
     const randomCharacter = this.selectRandomChar(data.results);
 

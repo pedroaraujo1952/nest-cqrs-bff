@@ -73,7 +73,7 @@ describe('ListCharactersHandler', () => {
 
   it('should be able to list characters with default pagination', async () => {
     const mockResponse = createPaginationResponse();
-    httpProvider.get.mockReturnValue(of(mockResponse));
+    httpProvider.get.mockReturnValue(Promise.resolve(of(mockResponse)));
 
     const result = await query.execute(new ListCharactersQuery());
 
@@ -90,7 +90,7 @@ describe('ListCharactersHandler', () => {
   it('should be able to list characters with custom limit', async () => {
     const limit = 10;
     const mockResponse = createPaginationResponse();
-    httpProvider.get.mockReturnValue(of(mockResponse));
+    httpProvider.get.mockReturnValue(Promise.resolve(of(mockResponse)));
 
     const result = await query.execute(new ListCharactersQuery(limit));
 
@@ -104,7 +104,7 @@ describe('ListCharactersHandler', () => {
   it('should be able to list characters with custom page', async () => {
     const page = 2;
     const mockResponse = createPaginationResponse();
-    httpProvider.get.mockReturnValue(of(mockResponse));
+    httpProvider.get.mockReturnValue(Promise.resolve(of(mockResponse)));
 
     const result = await query.execute(
       new ListCharactersQuery(undefined, page),
@@ -123,14 +123,14 @@ describe('ListCharactersHandler', () => {
     const firstPageResponse = createPaginationResponse(20);
     const secondPageResponse = createPaginationResponse(20);
 
-    httpProvider.get.mockImplementationOnce((url) => {
+    httpProvider.get.mockImplementationOnce(async (url) => {
       if (url.includes('page=1')) {
         return of(firstPageResponse);
       }
       if (url.includes('page=2')) {
         return of(secondPageResponse);
       }
-      return of({ info: {}, results: [] });
+      return Promise.resolve(of({ info: {}, results: [] }));
     });
 
     const result = await query.execute(new ListCharactersQuery(limit, page));
@@ -151,14 +151,14 @@ describe('ListCharactersHandler', () => {
     const firstPageResponse = createPaginationResponse(20);
     const secondPageResponse = createPaginationResponse(20);
 
-    httpProvider.get.mockImplementationOnce((url) => {
+    httpProvider.get.mockImplementationOnce(async (url) => {
       if (url.includes('page=2')) {
         return of(firstPageResponse);
       }
       if (url.includes('page=3')) {
         return of(secondPageResponse);
       }
-      return of({ info: {}, results: [] });
+      return Promise.resolve(of({ info: {}, results: [] }));
     });
 
     const result = await query.execute(new ListCharactersQuery(limit, page));
@@ -177,7 +177,7 @@ describe('ListCharactersHandler', () => {
       results: [mockCharacter],
     };
 
-    httpProvider.get.mockReturnValue(of(mockResponse));
+    httpProvider.get.mockReturnValue(Promise.resolve(of(mockResponse)));
 
     const result = await query.execute(new ListCharactersQuery());
 

@@ -1,9 +1,13 @@
 import { HttpService } from '@nestjs/axios';
-import { catchError, Observable, map } from 'rxjs';
+import { catchError, Observable, map, tap } from 'rxjs';
 import { AxiosError, AxiosResponse } from 'axios';
 import { Inject, Logger } from '@nestjs/common';
 import { HttpProvider } from '../../../business/contracts/providers/http.contract';
 import { NetworkError } from 'src/business/errors/network.error';
+import {
+  KeyValueStorageProvider,
+  KeyValueStorageProviderToken,
+} from 'src/business/contracts/providers/key-value-storage.contract';
 
 export class AxiosProvider implements HttpProvider {
   private readonly logger = new Logger(AxiosProvider.name);
@@ -11,13 +15,33 @@ export class AxiosProvider implements HttpProvider {
   constructor(
     @Inject(HttpService)
     private readonly httpService: HttpService,
+
+    @Inject(KeyValueStorageProviderToken)
+    private readonly cacheProvider: KeyValueStorageProvider,
   ) {}
 
-  public get<T>(url: string, headers?: Record<string, string>): Observable<T> {
+  public async get<T>(
+    url: string,
+    headers?: Record<string, string>,
+  ): Promise<Observable<T>> {
+    const cachedResponse = await this.cacheProvider.get<T>(url);
+
+    if (cachedResponse) {
+      return new Observable((observer) => {
+        observer.next(cachedResponse);
+        observer.complete();
+      });
+    }
+
     return this.httpService
       .get<T>(url, { headers })
       .pipe(map((axiosResponse: AxiosResponse<T>) => axiosResponse.data))
-      .pipe(catchError(this.handleError));
+      .pipe(catchError(this.handleError))
+      .pipe(
+        tap((response) => {
+          this.cacheProvider.set(url, response);
+        }),
+      );
   }
 
   private handleError = (error: AxiosError) => {

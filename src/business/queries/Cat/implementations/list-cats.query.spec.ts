@@ -55,7 +55,7 @@ describe('ListCatsHandler', () => {
     const mockedCat = createCatResult();
 
     // Arrange
-    httpProvider.get.mockReturnValue(of([mockedCat]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([mockedCat])));
 
     // Act
     const result = await query.execute(new ListCatsQuery());

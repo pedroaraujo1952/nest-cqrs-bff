@@ -2,10 +2,11 @@ import { Global, Module } from '@nestjs/common';
 import { AxiosProvider } from './axios.provider';
 import { HttpModule as NestHttpModule } from '@nestjs/axios';
 import { HttpProviderToken } from 'src/business/contracts/providers/http.contract';
+import { KeyValueStorageModule } from '../KeyValueStorage/key-value-storage.module';
 
 @Global()
 @Module({
-  imports: [NestHttpModule],
+  imports: [NestHttpModule, KeyValueStorageModule],
   providers: [
     {
       provide: HttpProviderToken,

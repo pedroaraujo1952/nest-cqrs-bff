@@ -56,7 +56,7 @@ describe('SearchCatByBreedHandler', () => {
     const breed = faker.animal.cat();
 
     // Arrange
-    httpProvider.get.mockReturnValue(of([mockedCat]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([mockedCat])));
 
     // Act
     const result = await query.execute(new SearchCatByBreedQuery(breed));

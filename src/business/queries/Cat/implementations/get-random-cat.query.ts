@@ -37,11 +37,11 @@ export class GetRandomCatHandler implements IQueryHandler<GetRandomCatQuery> {
   }
 
   async execute(): Promise<ICat> {
-    const result = this.httpProvider
-      .get(`${this.CATS_ENDPOINT}?limit=1`, {
+    const result = (
+      await this.httpProvider.get(`${this.CATS_ENDPOINT}?limit=1`, {
         'x-api-key': this.CATS_API_TOKEN,
       })
-      .pipe(zodValidation(CatDTO.array()));
+    ).pipe(zodValidation(CatDTO.array()));
 
     const [cat] = await firstValueFrom(result);
 

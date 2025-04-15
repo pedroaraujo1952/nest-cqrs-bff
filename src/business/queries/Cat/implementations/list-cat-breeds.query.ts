@@ -3,10 +3,6 @@ import { ICat } from '../../../../domain/entities/cat.entity';
 import { ListCatBreedsQuery } from '../handlers/list-cat-breeds.handler';
 import { Inject } from '@nestjs/common';
 import {
-  KeyValueStorageProvider,
-  KeyValueStorageProviderToken,
-} from '../../../../business/contracts/providers/key-value-storage.contract';
-import {
   HttpProvider,
   HttpProviderToken,
 } from '../../../../business/contracts/providers/http.contract';
@@ -27,9 +23,6 @@ export class ListCatBreedsHandler implements IQueryHandler<ListCatBreedsQuery> {
 
     @Inject(HttpProviderToken)
     private readonly httpProvider: HttpProvider,
-
-    @Inject(KeyValueStorageProviderToken)
-    private readonly cacheProvider: KeyValueStorageProvider,
   ) {
     this.CATS_API_TOKEN = this.configService.getOrThrow<string>(
       ENV.CATS_API_TOKEN,
@@ -41,22 +34,11 @@ export class ListCatBreedsHandler implements IQueryHandler<ListCatBreedsQuery> {
   async execute(): Promise<ICat['breed'][]> {
     const url = `${this.CAT_BREEDS_ENDPOINT}`;
 
-    // Ping cache for cached data
-    const cacheResult = await this.cacheProvider.get<CatBreedDTO[]>(url);
-
-    if (cacheResult) {
-      const breed = CatBreedDTO.array().parse(cacheResult);
-
-      return breed;
-    }
-
-    const result = this.httpProvider
-      .get(url, { 'x-api-key': this.CATS_API_TOKEN })
-      .pipe(zodValidation(CatBreedDTO.array()));
+    const result = (
+      await this.httpProvider.get(url, { 'x-api-key': this.CATS_API_TOKEN })
+    ).pipe(zodValidation(CatBreedDTO.array()));
 
     const breeds = await firstValueFrom(result);
-
-    await this.cacheProvider.set(url, breeds);
 
     return breeds;
   }

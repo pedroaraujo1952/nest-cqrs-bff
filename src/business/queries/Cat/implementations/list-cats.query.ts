@@ -31,7 +31,9 @@ export class ListCatsHandler implements IQueryHandler<ListCatsQuery> {
   }: ListCatsQuery): Promise<ICat[]> {
     const url = `${this.CATS_ENDPOINT}?limit=${limit}`;
 
-    const data = this.httpProvider.get(url).pipe(zodValidation(CatDTO.array()));
+    const data = (await this.httpProvider.get(url)).pipe(
+      zodValidation(CatDTO.array()),
+    );
     const cats = await firstValueFrom(data);
 
     return cats.map((cat): ICat => ({ id: cat.id, image: cat.url }));

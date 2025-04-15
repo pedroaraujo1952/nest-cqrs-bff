@@ -54,7 +54,7 @@ describe('GetRandomCatHandler', () => {
   it('should get a random cat', async () => {
     // Arrange
     const mockCat = createCatResult();
-    httpProvider.get.mockReturnValue(of([mockCat]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([mockCat])));
 
     // Act
     const result = await query.execute();
@@ -72,7 +72,7 @@ describe('GetRandomCatHandler', () => {
 
   it('should throw QueryHandlerNotFoundException when no cat is returned', async () => {
     // Arrange
-    httpProvider.get.mockReturnValue(of([]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([])));
 
     // Act & Assert
     await expect(query.execute()).rejects.toThrow(
@@ -87,7 +87,7 @@ describe('GetRandomCatHandler', () => {
   it('should format cat data correctly', async () => {
     // Arrange
     const mockCat = createCatResult();
-    httpProvider.get.mockReturnValue(of([mockCat]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([mockCat])));
 
     // Act
     const result = await query.execute();
@@ -106,7 +106,7 @@ describe('GetRandomCatHandler', () => {
   it('should use the correct API credentials from config', async () => {
     // Arrange
     const mockCat = createCatResult();
-    httpProvider.get.mockReturnValue(of([mockCat]));
+    httpProvider.get.mockReturnValue(Promise.resolve(of([mockCat])));
 
     // Act
     await query.execute();

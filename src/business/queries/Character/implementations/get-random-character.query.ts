@@ -1,22 +1,22 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { ICharacter } from 'src/domain/entities/character.entity';
+import { ICharacter } from '../../../../domain/entities/character.entity';
 import { GetRandomCharacterQuery } from '../handler/get-random-character.handler';
 import { ConfigService } from '@nestjs/config';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../../business/contracts/providers/http.contract';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/business/contracts/providers/key-value-storage.contract';
-import { ENV } from 'src/constants/env';
+} from '../../../../business/contracts/providers/key-value-storage.contract';
+import { ENV } from '../../../../constants/env';
 import { Inject } from '@nestjs/common';
 import {
   CharacterDTO,
   CharacterPaginationDTO,
-} from 'src/modules/rickandmorty/dtos/character.dto';
-import { zodValidation } from 'src/utils/zodValidation';
+} from '../../../../modules/rickandmorty/dtos/character.dto';
+import { zodValidation } from '../../../../utils/zodValidation';
 import { firstValueFrom } from 'rxjs';
 
 @QueryHandler(GetRandomCharacterQuery)

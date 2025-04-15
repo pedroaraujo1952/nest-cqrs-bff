@@ -1,15 +1,15 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ListCharactersQuery } from '../handler/list-characters.handler';
-import { ICharacter } from 'src/domain/entities/character.entity';
+import { ICharacter } from '../../../../domain/entities/character.entity';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../../business/contracts/providers/http.contract';
 import { ConfigService } from '@nestjs/config';
-import { ENV } from 'src/constants/env';
+import { ENV } from '../../../../constants/env';
 import { Inject } from '@nestjs/common';
-import { zodValidation } from 'src/utils/zodValidation';
-import { CharacterPaginationDTO } from 'src/modules/rickandmorty/dtos/character.dto';
+import { zodValidation } from '../../../../utils/zodValidation';
+import { CharacterPaginationDTO } from '../../../../modules/rickandmorty/dtos/character.dto';
 import { firstValueFrom } from 'rxjs';
 
 @QueryHandler(ListCharactersQuery)

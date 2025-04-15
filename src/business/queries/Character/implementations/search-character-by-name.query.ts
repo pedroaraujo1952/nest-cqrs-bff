@@ -1,18 +1,18 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { ICharacter } from 'src/domain/entities/character.entity';
+import { ICharacter } from '../../../../domain/entities/character.entity';
 import { SearchCharacterByNameQuery } from '../handler/search-character-by-name.handler';
-import { ENV } from 'src/constants/env';
+import { ENV } from '../../../../constants/env';
 import {
   KeyValueStorageProvider,
   KeyValueStorageProviderToken,
-} from 'src/business/contracts/providers/key-value-storage.contract';
+} from '../../../../business/contracts/providers/key-value-storage.contract';
 import {
   HttpProvider,
   HttpProviderToken,
-} from 'src/business/contracts/providers/http.contract';
+} from '../../../../business/contracts/providers/http.contract';
 import { ConfigService } from '@nestjs/config';
-import { zodValidation } from 'src/utils/zodValidation';
-import { CharacterPaginationDTO } from 'src/modules/rickandmorty/dtos/character.dto';
+import { zodValidation } from '../../../../utils/zodValidation';
+import { CharacterPaginationDTO } from '../../../../modules/rickandmorty/dtos/character.dto';
 import { firstValueFrom } from 'rxjs';
 import { Inject } from '@nestjs/common';
 

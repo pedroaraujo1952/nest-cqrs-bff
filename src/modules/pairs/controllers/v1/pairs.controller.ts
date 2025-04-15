@@ -1,11 +1,24 @@
-import { Controller, Get, ParseIntPipe, Query } from '@nestjs/common';
-import { QueryBus } from '@nestjs/cqrs';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  ParseIntPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { GetPairsQuery } from 'src/business/queries/Pair/handlers/get-pairs.handler';
 import { GetSinglePairQuery } from 'src/business/queries/Pair/handlers/get-single-pair.handler';
+import { FavoritePairValidator } from './validators/favorite-pair.validator';
+import { FavoritePairCommand } from 'src/business/commands/Pairs/handlers/favorite-pair.handler';
 
 @Controller({ version: '1', path: '/pairs' })
 export class PairsControllerV1 {
-  constructor(private readonly queryBus: QueryBus) {}
+  constructor(
+    private readonly queryBus: QueryBus,
+    private readonly commandBus: CommandBus,
+  ) {}
 
   @Get('/')
   async pair(
@@ -25,5 +38,11 @@ export class PairsControllerV1 {
     );
 
     return data;
+  }
+
+  @Post('/favorite')
+  @HttpCode(201)
+  async favorite(@Body() data: FavoritePairValidator) {
+    await this.commandBus.execute(new FavoritePairCommand(data));
   }
 }

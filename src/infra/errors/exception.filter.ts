@@ -7,6 +7,7 @@ import {
   HttpStatus,
   InternalServerErrorException,
   Logger,
+  NotFoundException,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import { ErrorCode } from 'src/domain/enums/error-codes.enum';
@@ -27,7 +28,7 @@ export class ExceptionsFilter implements ExceptionFilter {
 
   catch(exception: BaseError, host: ArgumentsHost): void {
     const logger = new Logger(exception.code || ExceptionsFilter.name);
-    console.log(exception);
+
     logger.error(exception);
 
     const { httpAdapter } = this.httpAdapterHost;
@@ -50,6 +51,12 @@ export class ExceptionsFilter implements ExceptionFilter {
 
           case ErrorCode.NETWORK_ERROR:
             throw new InternalServerErrorException('Network Error');
+
+          case ErrorCode.PAIR_ALREADY_EXISTS:
+            throw new BadRequestException('Pair already exists');
+
+          case ErrorCode.CHARACTER_NOT_FOUND:
+            throw new NotFoundException('Character not found');
 
           default:
             throw new InternalServerErrorException();

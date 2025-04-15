@@ -1,22 +1,22 @@
 import { IQueryHandler, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { GetPairsQuery } from '../handlers/get-pairs.handler';
 import { IPaginate } from 'src/business/dtos/paginate.dto';
-import { IPairDTO } from 'src/business/dtos/pair.dto';
 import { ListCharactersQuery } from '../../Character/handler/list-characters.handler';
 import { ListCatsQuery } from '../../Cat/handlers/list-cats.handler';
+import { IPair } from 'src/domain/entities/pair.entity';
 
 @QueryHandler(GetPairsQuery)
 export class GetPairsHandler implements IQueryHandler<GetPairsQuery> {
   constructor(private readonly queryBus: QueryBus) {}
 
-  async execute({ limit, page }: GetPairsQuery): Promise<IPaginate<IPairDTO>> {
+  async execute({ limit, page }: GetPairsQuery): Promise<IPaginate<IPair>> {
     const [characters, cats] = await Promise.all([
       this.queryBus.execute(new ListCharactersQuery(limit, page)),
       this.queryBus.execute(new ListCatsQuery(limit)),
     ]);
 
     const minLength = Math.min(characters.length, cats.length);
-    const compositionArray: IPairDTO[] = Array.from(
+    const compositionArray: IPair[] = Array.from(
       { length: minLength },
       (_, i) => ({
         character: characters[i],

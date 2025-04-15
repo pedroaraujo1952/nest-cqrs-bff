@@ -1,4 +1,8 @@
 export enum ErrorCode {
   NETWORK_ERROR = 'SVR-0001',
   BAD_REQUEST = 'SVR-0002',
+
+  PAIR_ALREADY_EXISTS = 'PAR-0001',
+
+  CHARACTER_NOT_FOUND = 'CHR-0001',
 }

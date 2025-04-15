@@ -4,3 +4,4 @@ onlyBuiltDependencies:
   - '@suites/di.nestjs'
   - '@suites/doubles.jest'
   - '@swc/core'
+  - sqlite3

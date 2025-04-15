@@ -16,6 +16,8 @@ import { CatsModule } from 'src/modules/cats/cats.module';
 import { GetPairsHandler } from 'src/business/queries/Pair/implementations/get-pairs.query';
 import { ListCatsHandler } from 'src/business/queries/Cat/implementations/list-cats.query';
 import { ListCharactersHandler } from 'src/business/queries/Character/implementations/list-characters.query';
+import { DatabaseModule } from '../database/database.module';
+import { FavoritePairHandler } from 'src/business/commands/Pairs/implementations/favorite-pair.command';
 
 @Module({
   imports: [
@@ -23,6 +25,7 @@ import { ListCharactersHandler } from 'src/business/queries/Character/implementa
     ConfigModule.forRoot({ expandVariables: true, isGlobal: true }),
     CqrsModule.forRoot(),
     KeyValueStorageModule,
+    DatabaseModule,
 
     PairsModule,
     CatsModule,
@@ -43,6 +46,7 @@ import { ListCharactersHandler } from 'src/business/queries/Character/implementa
     GetPairsHandler,
     ListCatsHandler,
     ListCharactersHandler,
+    FavoritePairHandler,
   ],
 })
 export class AppModule {}

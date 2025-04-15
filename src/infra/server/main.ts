@@ -3,9 +3,14 @@ import { AppModule } from './app.module';
 import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { Logger } from './logger/winston.logger';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const logger = new Logger().createLogger();
+
+  const app = await NestFactory.create(AppModule, {
+    logger,
+  });
 
   app.useGlobalPipes(new ValidationPipe({ transform: true }));
 

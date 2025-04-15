@@ -1,12 +1,12 @@
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { ListFavoritePairsQuery } from '../handlers/list-favorite-pairs.handler';
-import { IPair } from 'src/domain/entities/pair.entity';
+import { IPair } from '../../../../domain/entities/pair.entity';
 import { Inject } from '@nestjs/common';
 import {
   FavoritePairsRepository,
   FavoritePairsRepositoryToken,
-} from 'src/business/contracts/repositories/pairs.repository';
-import { IPaginate } from 'src/business/dtos/paginate.dto';
+} from '../../../../business/contracts/repositories/pairs.repository';
+import { IPaginate } from '../../../../business/dtos/paginate.dto';
 
 @QueryHandler(ListFavoritePairsQuery)
 export class ListFavoritePairsHandler

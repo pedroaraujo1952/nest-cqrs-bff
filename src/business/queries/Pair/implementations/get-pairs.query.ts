@@ -1,9 +1,9 @@
 import { IQueryHandler, QueryBus, QueryHandler } from '@nestjs/cqrs';
 import { GetPairsQuery } from '../handlers/get-pairs.handler';
-import { IPaginate } from 'src/business/dtos/paginate.dto';
+import { IPaginate } from '../../../../business/dtos/paginate.dto';
 import { ListCharactersQuery } from '../../Character/handler/list-characters.handler';
 import { ListCatsQuery } from '../../Cat/handlers/list-cats.handler';
-import { IPair } from 'src/domain/entities/pair.entity';
+import { IPair } from '../../../../domain/entities/pair.entity';
 
 @QueryHandler(GetPairsQuery)
 export class GetPairsHandler implements IQueryHandler<GetPairsQuery> {

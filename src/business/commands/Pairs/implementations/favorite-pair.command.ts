@@ -4,11 +4,11 @@ import { Inject } from '@nestjs/common';
 import {
   FavoritePairsRepository,
   FavoritePairsRepositoryToken,
-} from 'src/business/contracts/repositories/pairs.repository';
-import { PairAlreadyExistsError } from 'src/business/errors/pair-already-exists.error';
-import { SearchCharacterByNameQuery } from 'src/business/queries/Character/handler/search-character-by-name.handler';
-import { CharacterNotFoundError } from 'src/business/errors/character-not-found.error';
-import { NetworkError } from 'src/business/errors/network.error';
+} from '../../../../business/contracts/repositories/pairs.repository';
+import { PairAlreadyExistsError } from '../../../../business/errors/pair-already-exists.error';
+import { SearchCharacterByNameQuery } from '../../../../business/queries/Character/handler/search-character-by-name.handler';
+import { CharacterNotFoundError } from '../../../../business/errors/character-not-found.error';
+import { NetworkError } from '../../../../business/errors/network.error';
 
 @CommandHandler(FavoritePairCommand)
 export class FavoritePairHandler

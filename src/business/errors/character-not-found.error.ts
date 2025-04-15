@@ -1,5 +1,5 @@
-import { ErrorCode } from 'src/domain/enums/error-codes.enum';
-import { BaseError } from 'src/domain/models/base-error.model';
+import { ErrorCode } from '../../domain/enums/error-codes.enum';
+import { BaseError } from '../../domain/models/base-error.model';
 
 export class CharacterNotFoundError extends BaseError {
   public code = ErrorCode.CHARACTER_NOT_FOUND;

@@ -1,6 +1,6 @@
-import { IPair } from 'src/domain/entities/pair.entity';
-import { ErrorCode } from 'src/domain/enums/error-codes.enum';
-import { BaseError } from 'src/domain/models/base-error.model';
+import { IPair } from '../../domain/entities/pair.entity';
+import { ErrorCode } from '../../domain/enums/error-codes.enum';
+import { BaseError } from '../../domain/models/base-error.model';
 
 export class PairAlreadyExistsError extends BaseError {
   public code = ErrorCode.PAIR_ALREADY_EXISTS;

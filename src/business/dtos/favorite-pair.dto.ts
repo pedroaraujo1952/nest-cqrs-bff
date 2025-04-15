@@ -9,4 +9,6 @@ export interface IFavoritePairDTO {
 export interface IListFavoritePairsDTO {
   catId?: ICat['id'];
   characterName?: ICharacter['name'];
+  limit?: number;
+  offset?: number;
 }

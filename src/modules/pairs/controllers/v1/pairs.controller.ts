@@ -12,6 +12,7 @@ import { GetPairsQuery } from 'src/business/queries/Pair/handlers/get-pairs.hand
 import { GetSinglePairQuery } from 'src/business/queries/Pair/handlers/get-single-pair.handler';
 import { FavoritePairValidator } from './validators/favorite-pair.validator';
 import { FavoritePairCommand } from 'src/business/commands/Pairs/handlers/favorite-pair.handler';
+import { ListFavoritePairsQuery } from 'src/business/queries/Pair/handlers/list-favorite-pairs.handler';
 
 @Controller({ version: '1', path: '/pairs' })
 export class PairsControllerV1 {
@@ -44,5 +45,13 @@ export class PairsControllerV1 {
   @HttpCode(201)
   async favorite(@Body() data: FavoritePairValidator) {
     await this.commandBus.execute(new FavoritePairCommand(data));
+  }
+
+  @Get('/favorites')
+  async listFavorites(
+    @Query('limit', new ParseIntPipe({ optional: true })) limit?: number,
+    @Query('page', new ParseIntPipe({ optional: true })) page?: number,
+  ) {
+    return await this.queryBus.execute(new ListFavoritePairsQuery(limit, page));
   }
 }

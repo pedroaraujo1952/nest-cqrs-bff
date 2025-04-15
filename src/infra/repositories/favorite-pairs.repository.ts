@@ -29,6 +29,8 @@ export class KnexFavoritePairsRepository implements FavoritePairsRepository {
   async list({
     catId,
     characterName,
+    limit,
+    offset,
   }: IListFavoritePairsDTO): Promise<IFindAndCount<IPair>> {
     let model = this.knex.table('favorite_pairs');
 
@@ -41,6 +43,15 @@ export class KnexFavoritePairsRepository implements FavoritePairsRepository {
     }
 
     const total = await model.clone().count();
+
+    if (limit) {
+      model = model.limit(limit);
+    }
+
+    if (offset) {
+      model = model.offset(offset);
+    }
+
     const data = await model.clone().select();
 
     return {

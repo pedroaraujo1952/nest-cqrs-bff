@@ -25,9 +25,9 @@ docker-compose up --build
 
 - Adicionar paginação para a listagem /v1/pairs ✅
 
-- Criar: POST /v1/pairs/favorite ❌
+- Criar: POST /v1/pairs/favorite ✅
 
-- Criar: GET /v1/pairs/favorites ❌
+- Criar: GET /v1/pairs/favorites ✅
 
 - Adicionar documentação via Swagger para todas as rotas ✅
 

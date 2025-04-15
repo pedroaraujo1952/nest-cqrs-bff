@@ -18,6 +18,7 @@ import { ListCatsHandler } from 'src/business/queries/Cat/implementations/list-c
 import { ListCharactersHandler } from 'src/business/queries/Character/implementations/list-characters.query';
 import { DatabaseModule } from '../database/database.module';
 import { FavoritePairHandler } from 'src/business/commands/Pairs/implementations/favorite-pair.command';
+import { ListFavoritePairsHandler } from 'src/business/queries/Pair/implementations/list-favorite-pairs.query';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { FavoritePairHandler } from 'src/business/commands/Pairs/implementations
     ListCatsHandler,
     ListCharactersHandler,
     FavoritePairHandler,
+    ListFavoritePairsHandler,
   ],
 })
 export class AppModule {}

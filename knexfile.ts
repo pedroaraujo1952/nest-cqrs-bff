@@ -4,7 +4,7 @@ const config: Knex.Config = {
   client: 'sqlite3',
   useNullAsDefault: true,
   connection: {
-    filename: 'src/infra/database/database.sqlite3',
+    filename: 'src/modules/pairs/infra/database/database.sqlite3',
   },
 };
 

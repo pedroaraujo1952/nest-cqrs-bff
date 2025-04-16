@@ -21,8 +21,6 @@ docker-compose up --build
 
 ### O que restou do Level_3 🥲
 
-> _Acabou tempo_ 🥲
-
 - Adicionar paginação para a listagem /v1/pairs ✅
 
 - Criar: POST /v1/pairs/favorite ✅
@@ -39,25 +37,17 @@ docker-compose up --build
 
 ### Arquitetura
 
-Inicialmente a arquitetura escolhida foi uma abstração da Clean Architecture simples, separando o sitema em camadas:
+A arquitetura escolhida foi Domain Driven Design, serarando o sistema em 3 módulos (pairs, rickandmorty e cats) aonde cada tem seus controllers, dtos, queries e commands. Caso seja necessário, o módulo pode ter sua propria camada de infraestrutura como é o caso de Pairs, pois nele há necessidade de um banco de dados para salvar pares favoritos.
 
-- Domain -> camada onde ficava declaração das principais entidades do sistema Cats e Characters, além de alguns enums
-- Business -> camada de regra de negocio, porém no começo so armazenava interfaces de providers e erros de aplicação
-- Infraestrutura -> camada mais externa, onde fica as implentações de providers, configs, erros de sistema (HTTP) e arquivos de inicialização
+Além disso, foi escolhido o patter CQRS em que separou a lógica de negócio entre queries (buscas) e commands (alterações). Isso acontece devido a ser um patter muito famoso para BFFs, pois permite simplificar a lógica de composição dos pares separando-a de outras como aconteceria utilizando CRUD, além disso permite fácil escalabilidade e tem grande desempenho, fator muito importante para BFFs.
 
-Por fim, controllers e services foram separados em módulos baseados nos domínios do sistema Cat, Characters e o domínio de composição dessas entidades
-
-Essa arquitetura para o escopo inicial do projeto se tornava simples e eficiente para a complexidade proposta.
-
-Porém, preferi alterar essa arquitetura para CQRS, comumente utilizada em projetos Backend For Frontend, por sua capacidade de desacoplação, distribuição de responsabilidade, extensibilidade e aplicação de lógicas transversais (implementação de circuit-breakers para requests para outros serviços, cache, logs, etc).
-
-Assim, foi removido a Service Layer para que as acões do sistema se tornassem intenções, separando-as em Queries e Commands. Dessa maneira, cada handler implementa somente sua intenção, respeitando o conceito de Single Responsibility Principle (o S de SOLID).
+Otei por separar a camada de domínio dos módulos, pois o módulo de Pairs utiliza informação tanto de Cats como Characters, assim, mantenho a organização do código e não quebro ordem das camadas da Clean Architecture.
 
 ---
 
-### Providers
+### Providers e Repositories
 
-Para manter a desacoplação do sistema, foi criado uma interface na camada de business, junto com um token de injeção de dependência, na qual é utilizada para tipagem dos providers dentro dos handlers, sem necessidade de furar camadas para instanciar diretamente suas implementações. Dessa maneira, se a implementação é alterada (para outra biblioteca, por exemplo), a camada de negócio não precisa ser modificada, fazendo as alterações somente na camada de infraestrutura.
+Para manter a desacoplação do sistema, foi criado um "contrato" dentro da camada de aplicação, junto com um token de injeção de dependência, na qual é utilizada para tipagem dos providers e repositories dentro dos handlers, sem necessidade de furar camadas da Clean Architecture para instanciar diretamente suas implementações. Dessa maneira, se a implementação é alterada (para outra biblioteca, por exemplo), a camada de negócio não precisa ser modificada, fazendo as alterações somente na camada de infraestrutura.
 
 ---
 
@@ -65,21 +55,11 @@ Para manter a desacoplação do sistema, foi criado uma interface na camada de b
 
 Foi utilizado uma biblioteca para fazer automock dos providers que os Services utilizam, dessa maneira otimizando o trabalho e melhorando eficiência da escrita de testes. Essa biblioteca chamada @suites, permite a rápida mockagem de módulos, sem a necessidade de mocká-los manualmente.
 
-(não foram realizados testes unitários nos handlers de query CQRS por escassez de tempo)
-
----
-
-### Módulo de Pairs (Composite)
-
-Para retorar as informações de serviços diferentes porém de maneira composta, foi utilizado o conceito de uma camada de composite, onde a responsabilidade de juntar as entidade Characters e Cats era somente sua. Assim, os módulos Cats e Characters podem continuar independentes.
-
 ---
 
 ### Cache
 
-Foi feita uma implementação simples e sincrona de cache nos services que fazendo comunicação com as APIs, mas um ponto de melhoria seria deixar esse cache de maneira mais segregada da lógica dos services. Para ser feito isso, a separação entre queries e commands facilita, pois permite aplicação de cache como um processo durante o query/command bus.
-
-(Para Job/Worker para atualização de cache poderia ser utilizada a biblioteca do Bull, pois apresenta uma robusta implementação de filas para processamentos em background)
+Foi adicionado a lógica de cache diretamente no módulo que faz requisições para as APIs externas, assim não impacta na lógica dos handlers, desacoplando mais ainda o sistema
 
 ---
 
@@ -91,20 +71,11 @@ Foi escolhida a biblioteca Zod para validação de dados, principalmente na comu
 
 ### Favoritação de pares
 
-(não foi realizado por escassez de tempo)
+Para ser possível favoritar pares e armazená-los num banco de dados, criei um módulo específico onde fica a conexão e as classes de manipulação de dados. Para essas classes optei por utilizar o Repository Pattern por permitir que toda manipulação com o banco não seja feita na camada de aplicação, mas sim na de infraestrutura.
 
-Para a favoritação de pares e armazenamento no banco de dados, primeiramente iria ser utilizado o Repository Pattern para separa lógicas de manipulação de dados de lógicas de negócio. Assim, toda manipulação de dado (inserir favorito no banco e listagem) seria de responsabilidade do repositório de Pairs.
+Como nos outros domínios não há necessidade de salvamento no banco de dados, optei por colocar o módulo de Database dentro da camada de infra do domínio de pairs.
 
-Então no módulo de Pairs (composite) seria criado uma camada de infra e uma camada de business
-
-- Na camada de business, ia ser criado as interfaces de implementação do repositório
-- Na camada de infra, estaria a implementação da conexão com o banco de dados
-
-Para a implementação do repostório, seria desnecessário utilizar de um ORM devido ao escopo e complexidade da aplicação. Assim, seria mais adequado utilizar um Query Builder se não for precisar de queries complexas e extrema performance na manipulação dos dados, mas caso seja um requisito, poderia optar para utilização nativa do driver.
-
-Porém para utilização nativa, é necessário se atentar a implementação para que não ocorra queries desprotegidas e conexões em aberto.
-
-Mas devido ao escopo, acredito que um QueryBuilder como o Knex supriria todas as necessidades.
+Optei, por ser um BFF, em utilizar um QueryBuilder (Knex) para gerenciar minha conexão com o banco, pois não há necessidade de um ORM robusto, além disso um query builder entrega mais performance.
 
 ---
 

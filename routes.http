@@ -2,17 +2,33 @@
 @characterName = Morty
 @catBreed = beng
 
-###
-// PAIR
+### PAIR
 GET {{baseUrl}}/v1/pairs HTTP/1.1
 
 
-###
-// PAIR SEARCH
+### PAIR SEARCH
 GET {{baseUrl}}/v1/pairs/search?characterName={{characterName}}&catBreed={{catBreed}} HTTP/1.1
 
 
-###
-// BREEDS
+### BREEDS
 GET {{baseUrl}}/v1/breeds HTTP/1.1
+
+### Favorite Pair
+POST {{baseUrl}}/v1/pairs/favorite
+content-type: application/json
+
+{
+  "character": {
+        "name": "Abradolf Lincler",
+        "image": "https://rickandmortyapi.com/api/character/avatar/7.jpeg",
+        "species": "Human"
+    },
+    "cat": {
+        "id": "MTg2NTIyMg",
+        "image": "https://cdn2.thecatapi.com/images/MTg2NTIyMg.jpg"
+    }
+}
+
+### List Favorite Pairs
+GET {{baseUrl}}/v1/pairs/favorites
 

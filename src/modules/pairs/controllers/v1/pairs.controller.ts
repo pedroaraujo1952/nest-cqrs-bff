@@ -8,11 +8,11 @@ import {
   Query,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { GetPairsQuery } from 'src/business/queries/Pair/handlers/get-pairs.handler';
-import { GetSinglePairQuery } from 'src/business/queries/Pair/handlers/get-single-pair.handler';
+import { GetPairsQuery } from 'src/modules/pairs/queries/handlers/get-pairs.handler';
+import { GetSinglePairQuery } from 'src/modules/pairs/queries/handlers/get-single-pair.handler';
 import { FavoritePairValidator } from './validators/favorite-pair.validator';
-import { FavoritePairCommand } from 'src/business/commands/Pairs/handlers/favorite-pair.handler';
-import { ListFavoritePairsQuery } from 'src/business/queries/Pair/handlers/list-favorite-pairs.handler';
+import { ListFavoritePairsQuery } from 'src/modules/pairs/queries/handlers/list-favorite-pairs.handler';
+import { FavoritePairCommand } from '../../commands/handlers/favorite-pair.handler';
 
 @Controller({ version: '1', path: '/pairs' })
 export class PairsControllerV1 {
